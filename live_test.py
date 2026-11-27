@@ -6,13 +6,10 @@ An email is correct when the triage decision matches the truth: phishing must
 be flagged (High or Medium) and a legitimate email must be Low. The same
 emails are then pasted into the deployed app to confirm identical output.
 
-    python live_test.py           # uses the Hub model, exactly like the app
-    python live_test.py --local   # uses models/phishing-email-finetuned
+    python live_test.py     # local fine-tuned folder if present, else the Hub copy
 
 Output: results/live_test_results.csv
 """
-import argparse
-
 import pandas as pd
 
 import config as C
@@ -20,11 +17,7 @@ from triage import load_app_models, triage
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--local", action="store_true", help="use the local fine-tuned model folder")
-    args = parser.parse_args()
-    email_clf, url_clf = load_app_models(C.FINETUNED_DIR if args.local else C.FINETUNED_HUB_ID)
-
+    email_clf, url_clf = load_app_models()
     rows = []
     for t in pd.read_csv(C.DATA_DIR / "live_test_emails.csv").itertuples():
         result = triage(t.email_text, email_clf, url_clf)

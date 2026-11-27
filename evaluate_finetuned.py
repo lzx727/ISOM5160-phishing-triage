@@ -11,13 +11,14 @@ import pandas as pd
 
 import config as C
 from compare_models import evaluate_model
+from triage import finetuned_source
 
 
 def main():
     test = pd.read_csv(C.DATA_DIR / "email_test.csv")
     texts, labels = test["text"].astype(str).tolist(), test["label"].tolist()
     base = C.BASE_EMAIL_MODEL
-    finetuned = str(C.FINETUNED_DIR) if C.FINETUNED_DIR.exists() else C.FINETUNED_HUB_ID
+    finetuned = finetuned_source()
     versions = [
         ("pretrained", base, C.EMAIL_CANDIDATES[base]["revision"], C.EMAIL_CANDIDATES[base]["labels"]),
         ("fine-tuned", finetuned, None, C.FINETUNED_LABELS),

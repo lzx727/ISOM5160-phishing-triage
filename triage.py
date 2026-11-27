@@ -40,10 +40,15 @@ def extract_urls(text, limit=C.MAX_URLS):
     return list(urls)[:limit]
 
 
-def load_app_models(email_model=C.FINETUNED_HUB_ID, token=None):
+def finetuned_source():
+    """The local fine-tuned folder when it exists (after finetune.py), else the Hub copy."""
+    return str(C.FINETUNED_DIR) if C.FINETUNED_DIR.exists() else C.FINETUNED_HUB_ID
+
+
+def load_app_models(token=None):
     """Pipeline 1 (fine-tuned email model) and Pipeline 2 (selected URL model)."""
     url_spec = C.URL_CANDIDATES[C.APP_URL_MODEL]
-    return (load_classifier(str(email_model), token=token),
+    return (load_classifier(finetuned_source(), token=token),
             load_classifier(C.APP_URL_MODEL, url_spec["revision"], token))
 
 

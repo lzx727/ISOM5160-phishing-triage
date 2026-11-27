@@ -19,7 +19,27 @@ FILLS = {name: PatternFill("solid", fgColor=rgb) for name, rgb in
 WIDTHS = [26, 50, 14, 14, 16, 14, 14, 52]
 TABLE_HEAD = ["Model", "Hugging Face model name", "Accuracy", "Recall (phishing)",
               "False-positive rate", "Runtime (s)", "Params (M)", "Notes on errors / business fit"]
-NOTES = {}   # model id -> one-line note; plus "p1_why", "p2_why", "conclusion" (filled after the runs)
+NOTES = {   # short written notes; every number in the sheet is read from results/*.csv
+    "cybersectony/phishing-email-detection-distilbert_v2.4.1":
+        "Accurate and fast, but misses more phishing emails than Model 2; 4-label head mixes in URL classes.",
+    "aamoshdahal/email-phishing-distilbert-finetuned":
+        "Fewest missed phishing emails at the same size and speed; clean 2-label email head.",
+    "mshenoda/roberta-spam":
+        "Twice as slow and about four times the false alarms; trained on SMS/Telegram spam, not phishing email.",
+    "CrabInHoney/urlbert-tiny-v4-phishing-classifier":
+        "Fastest, but flags most safe URLs as malicious: unusable for analysts.",
+    "kmack/malicious-url-detection":
+        "Only candidate with a low false-positive rate; fast enough for 20 links per email.",
+    "imanoop7/bert-phishing-detector":
+        "Trained on synthetic URLs; does not generalise (high false-positive rate).",
+    "p1_why": ("Picked for fine-tuning. It ties Model 1 on accuracy but misses fewer phishing emails; for a bank a "
+               "missed phishing email costs far more than one extra analyst review. Same size and CPU speed as Model 1, "
+               "and its plain two-label email head can be fine-tuned as is. Model 3 is twice as slow with about four "
+               "times the false alarms."),
+    "p2_why": ("Picked for the app. The other two flag a large share of safe URLs, which would bury analysts in false "
+               "alarms. It scores a URL in a few milliseconds on CPU. Caveat: the test URLs come from the same source "
+               "as its training data (different URLs), and it misses some malicious links, which Pipeline 1 partly covers."),
+}
 
 
 class Writer:
