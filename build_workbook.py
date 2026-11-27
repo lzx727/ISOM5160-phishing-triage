@@ -30,7 +30,11 @@ class Writer:
         for i, width in enumerate(WIDTHS):
             ws.column_dimensions[chr(65 + i)].width = width
 
-    def put(self, values, style="value", label_first=True, height=None, bold=False):
+    def put(self, values, style="value", label_first=True, height=None, bold=False, span=False):
+        """One table row; span=True stretches the last value to the last column."""
+        if span:
+            self.ws.merge_cells(start_row=self.row, start_column=len(values),
+                                end_row=self.row, end_column=len(WIDTHS))
         for col, value in enumerate(values, start=1):
             cell = self.ws.cell(self.row, col, value)
             first = label_first and col == 1
@@ -92,7 +96,7 @@ def main():
                          ("Company", "HSBC Hong Kong - https://www.hsbc.com.hk"),
                          ("Streamlit Cloud app URL", APP_URL), ("GitHub repository URL", GITHUB_URL),
                          ("Fine-tuned model URL", f"https://huggingface.co/{C.FINETUNED_HUB_ID}")]:
-        w.put([label, value])
+        w.put([label, value], span=True)
     w.gap()
     w.text("About this app", "sub")
     w.text("Pipeline 1 (fine-tuned): text classification of the email as phishing or legitimate. "
@@ -100,11 +104,11 @@ def main():
            "High risk = both warn, Medium = one warns, Low = none.", height=30)
     w.gap()
     w.text("Measurable success criteria", "sub")
-    w.put(["Criterion", "What would count as success", "Result"], style="head")
+    w.put(["Criterion", "What would count as success", "Result"], style="head", span=True)
     w.put(["Success criterion 1", "Fine-tuned email model: accuracy >= 0.95 and phishing recall >= 0.95 "
-           "on the held-out test set.", "Met" if c1_met else "Not met"], height=36)
+           "on the held-out test set.", "Met" if c1_met else "Not met"], height=36, span=True)
     w.put(["Success criterion 2", "Live app, 30 new realistic emails: >= 27 correct triage decisions "
-           "and <= 1 missed phishing email.", "Met" if c2_met else "Not met"], height=36)
+           "and <= 1 missed phishing email.", "Met" if c2_met else "Not met"], height=36, span=True)
     w.gap()
 
     w.text("Experiment: selecting the best model(s)", "section", 22)
@@ -112,8 +116,8 @@ def main():
     w.put(["Held-out dataset", "data/email_test.csv (zefang-liu/phishing-email-dataset)",
            "Samples", int(p1["test_samples"].iloc[0])])
     model_rows(w, p1)
-    w.put(["Chosen model for fine-tuning", C.BASE_EMAIL_MODEL])
-    w.put(["Justification (not accuracy alone)", NOTES.get("p1_why", "")], height=90)
+    w.put(["Chosen model for fine-tuning", C.BASE_EMAIL_MODEL], span=True)
+    w.put(["Justification (not accuracy alone)", NOTES.get("p1_why", "")], height=90, span=True)
     w.gap()
     w.text("Pretrained versus fine-tuned (same held-out test set)", "sub")
     w.put(["Version"] + TABLE_HEAD[1:7] + ["Missed phishing / false alarms"], style="head")
@@ -125,13 +129,13 @@ def main():
     w.put(["Held-out dataset", "data/url_test.csv (kmack/Phishing_urls, test split)",
            "Samples", int(p2["test_samples"].iloc[0])])
     model_rows(w, p2)
-    w.put(["Chosen model for implementation", C.APP_URL_MODEL])
-    w.put(["Justification (not accuracy alone)", NOTES.get("p2_why", "")], height=90)
+    w.put(["Chosen model for implementation", C.APP_URL_MODEL], span=True)
+    w.put(["Justification (not accuracy alone)", NOTES.get("p2_why", "")], height=90, span=True)
     w.gap()
 
     w.text("Experiment: assessing overall application performance", "section", 22)
     w.put(["Deployed app", f"Pipeline 1 = {C.FINETUNED_HUB_ID} (fine-tuned); Pipeline 2 = {C.APP_URL_MODEL}. "
-           "Deployed from GitHub to Streamlit Community Cloud (app.py)."], height=36)
+           "Deployed from GitHub to Streamlit Community Cloud (app.py)."], height=36, span=True)
     w.text(f"Live app tests - {len(live)} new realistic emails "
            f"({(live['true_label'] == 'phishing').sum()} phishing, {(live['true_label'] == 'legitimate').sum()} legitimate)", "sub")
     w.put(["Test sample", "Input (subject line)", "Truth", "Output", "Correct or not", "", "", "Error type / note"],
@@ -145,12 +149,12 @@ def main():
            "Missed / false alarms", f"{missed} / {false_alarms}"])
     w.gap()
     w.text("Against the success criteria (evidence, not a claim only)", "sub")
-    w.put(["Criterion", "Met / not met", "Evidence"], style="head")
+    w.put(["Criterion", "Met / not met", "Evidence"], style="head", span=True)
     w.put(["Success criterion 1", "Met" if c1_met else "Not met",
            f"Fine-tuned accuracy {ft['accuracy']:.3f}, recall {ft['recall']:.3f} on {int(ft['test_samples'])} "
-           f"unseen emails (pretrained: {base['accuracy']:.3f}, {base['recall']:.3f})."], height=36)
+           f"unseen emails (pretrained: {base['accuracy']:.3f}, {base['recall']:.3f})."], height=36, span=True)
     w.put(["Success criterion 2", "Met" if c2_met else "Not met",
-           f"{correct}/{len(live)} correct; {missed} missed phishing, {false_alarms} false alarms."], height=36)
+           f"{correct}/{len(live)} correct; {missed} missed phishing, {false_alarms} false alarms."], height=36, span=True)
     w.gap()
     w.text("Evidence-based conclusion", "sub")
     w.text(NOTES.get("conclusion", ""), "note", 90)
