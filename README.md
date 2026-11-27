@@ -1,23 +1,48 @@
-# Phishing Email Triage for SOC Analysts (ISOM5160 group project)
+# Phishing Email Triage for SOC Analysts
 
-Course project prototype for **HSBC Hong Kong** (https://www.hsbc.com.hk) — not affiliated with or endorsed by HSBC.
+ISOM5160 group project: a course prototype for **HSBC Hong Kong** (https://www.hsbc.com.hk).
+It is not affiliated with or endorsed by HSBC.
 
-Two Hugging Face pipelines:
-1. **Email classifier** (fine-tuned): phishing vs legitimate email text.
-2. **URL classifier** (pretrained): risk score for every link found in the email.
+The app gives a first-pass triage of emails that staff report as suspicious:
 
-## Run order
+| Pipeline | Hugging Face task | Model | Role |
+|---|---|---|---|
+| 1 | text-classification | fine-tuned email model (see `config.FINETUNED_HUB_ID`) | is the email text phishing? |
+| 2 | text-classification | pretrained URL model (see `config.APP_URL_MODEL`) | is each link in the email malicious? |
+
+The two signals are combined into **High / Medium / Low** risk, with a one-sentence action and tables for the analyst.
+
+## Files
 | Step | Script | Output |
 |---|---|---|
-| 1 | `prepare_data.py` | `data/*.csv`, `results/leakage_screening.csv` |
-| 2 | `compare_models.py` | `results/model_comparison.csv` |
-| 4 | `finetune.py` | `models/phishing-email-finetuned/` (+ Hub upload) |
+| 1 | `prepare_data.py` | cleaned, leakage-aware splits in `data/`; `results/leakage_screening.csv`, `results/dataset_summary.csv` |
+| 2 | `compare_models.py` | `results/model_comparison.csv` (3 candidates per pipeline) |
+| 4 | `finetune.py` | `models/phishing-email-finetuned/`, `results/finetune_log.csv` (+ Hub upload) |
 | 5 | `evaluate_finetuned.py` | `results/pretrained_vs_finetuned.csv` |
-| 6 | `app.py` | Streamlit app |
-| 7 | `live_test.py` | `results/live_test_results.csv` |
+| 6 | `app.py` (+ `triage.py`) | Streamlit app |
+| 7 | `live_test.py` | `results/live_test_results.csv` (30 new realistic emails) |
 | 8 | `build_workbook.py` | `Experimental_results.xlsx` |
 
+`config.py` holds every model ID, pinned revision, label map, path and threshold.
+`triage.py` is the single copy of the inference and risk rules, shared by the app and the experiments.
+
+## Reproduce
 ```bash
 pip install -r requirements-dev.txt
-python prepare_data.py
+python prepare_data.py        # downloads ~0.6 GB of pinned datasets into data/raw/
+python compare_models.py
+python finetune.py --push     # GPU recommended; run `hf auth login` first for --push
+python evaluate_finetuned.py
+python live_test.py
+python build_workbook.py
 ```
+Datasets and models are pinned to exact Hub commits, so the splits and scores are reproducible.
+Runtimes depend on the machine (ours: Apple M4 Pro, CPU inference).
+
+## Deploy (Streamlit Community Cloud)
+- Main file `app.py`, Python **3.12** (Advanced settings).
+- `requirements.txt` installs CPU-only PyTorch to keep the build and memory small.
+- Optional secret `HF_TOKEN` (read-only Hugging Face token) avoids anonymous download limits; the models are public, so the app also runs without it.
+
+## GenAI acknowledgment
+The group used Claude (Anthropic) to help draft code, test emails and documentation. All outputs were reviewed and run by the group.

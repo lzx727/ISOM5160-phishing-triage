@@ -3,6 +3,7 @@ __pycache__/
 .DS_Store
 models/
 checkpoints/
+data/raw/
 data/*.csv
 !data/live_test_emails.csv
 .streamlit/secrets.toml

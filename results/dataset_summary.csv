@@ -1,0 +1,12 @@
+dataset,stage,rows,phishing,legitimate
+email,raw,18650,7328,11322
+email,after removing empty / conflicting,18098,6974,11124
+email,after removing duplicates,17097,6188,10909
+email,train,12598,4711,7887
+email,val,1400,523,877
+email,test,3099,954,2145
+url,raw,70882,35643,35239
+url,after removing empty / conflicting,69822,35111,34711
+url,after removing duplicates,69400,34847,34553
+url,unseen by all candidates,17461,7267,10194
+url,test,1000,416,584

@@ -1,0 +1,195 @@
+id,true_label,scenario,email_text
+P01,phishing,Password expiry lure,"Subject: Your password expires today
+
+Dear colleague,
+Your network password will expire in 2 hours. To keep access to email and Teams, keep your current password here: http://microsoft365-passwordkeep.com/hsbc/login
+If you ignore this notice your account will be disabled.
+
+IT Security Team"
+P02,phishing,MFA re-enrolment lure,"Subject: Re-register your authenticator app before Friday
+
+Hello,
+Due to a security upgrade, all staff must re-enrol their authenticator app by Friday 5pm. Scan the new QR code on the enrolment page: https://hsbc-mfa-reenrol.net/enrol?user=staff
+Staff who do not re-enrol will be locked out on Monday.
+
+Identity & Access Management"
+P03,phishing,Fake e-signature request,"Subject: Revised loan agreement awaiting your signature
+
+You have received a document to review and sign: Revised_Facility_Agreement_HK.pdf
+REVIEW DOCUMENT: https://docusign-envelope-review.info/sign?id=88417
+This link expires in 24 hours.
+
+Electronic Signature Service"
+P04,phishing,Overdue invoice fraud,"Subject: Overdue invoice INV-20931 - immediate payment required
+
+Dear Accounts Team,
+Our records show invoice INV-20931 for HK$186,400 is now 45 days overdue. Please view the invoice and settle today to avoid legal action: http://invoice-portal-secure.xyz/INV-20931.html
+
+Regards,
+Credit Control, Brightline Supplies Ltd"
+P05,phishing,Year-end bonus lure,"Subject: Your 2026 year-end bonus letter is ready
+
+Dear Employee,
+Your confidential bonus letter has been published. Sign in with your staff ID and password to view the amount before 30 November: https://hsbc-hr-bonus-letter.web.app/view
+
+HR Reward Team"
+P06,phishing,Parcel customs fee scam,"Subject: SF Express - parcel on hold, customs fee unpaid
+
+Your parcel SF1029384756 is held at the Kwai Chung warehouse because a customs fee of HK$18 is unpaid. Pay within 48 hours or the parcel will be returned: http://sf-express-hk.parcel-fee.top/pay
+
+SF Express Customer Service"
+P07,phishing,Tax refund lure,"Subject: Tax refund of HK$3,460 approved
+
+Inland Revenue Department notice: after recalculation of your salaries tax, you are eligible for a refund of HK$3,460. Submit your bank card details to receive it within 3 working days: https://ird-gov-hk-refund.com/claim
+
+Inland Revenue Department"
+P08,phishing,CEO wire-transfer fraud (no link),"Subject: Urgent and confidential
+
+Hi Michael,
+I am in a meeting with regulators and cannot talk. I need you to process an urgent wire of USD 48,500 to a new supplier today for a confidential acquisition. Do not discuss this with anyone in the team. Reply to this email and I will send you the beneficiary details.
+
+Sent from my iPhone
+James"
+P09,phishing,Gift card request (no link),"Subject: Quick favour
+
+Are you at your desk? I need you to buy 10 Apple gift cards of HK$500 each for a client event this afternoon. Scratch the back, take photos of the codes and email them to me. I will pay you back tomorrow. Please keep this between us.
+
+Thanks,
+Sarah"
+P10,phishing,Fake shared spreadsheet,"Subject: Karen Wong shared 'Q4 Salary Review.xlsx' with you
+
+Karen Wong has shared a file with you.
+Q4 Salary Review.xlsx
+Open: https://onedrive-sharefiles.com/view/Q4-Salary-Review
+You will be asked to sign in with your work account to open the file."
+P11,phishing,Fake voicemail notice,"Subject: You have a new voicemail (00:47)
+
+Microsoft Teams
+You received a voicemail from +852 5123 8890.
+Duration: 00:47
+Listen to the message: http://teams-voicemail-listen.com/play?msg=5521
+This message will be deleted after 7 days."
+P12,phishing,Mailbox quota lure (IP address link),"Subject: Mailbox 99% full - action needed
+
+Your mailbox has reached 99% of its quota and new messages will be rejected. Increase your storage now: http://203.0.113.45/owa/upgrade.php
+
+Exchange Administrator"
+P13,phishing,Account lock alert,"Subject: HSBC Alert: unusual activity - account locked
+
+Dear Customer,
+We noticed unusual activity on your account and have temporarily locked it. Verify your identity within 12 hours to restore access: http://hsbc-hk-secure-login.com/verify
+Failure to verify will result in permanent closure.
+
+HSBC Security Department"
+P14,phishing,Fake security patch download,"Subject: Mandatory VPN security patch
+
+All staff,
+A critical vulnerability affects the remote access client. Download and run the patch before end of day: http://it-support-hsbc.com/download/vpn_patch.exe
+Devices without the patch will be blocked from the network tomorrow.
+
+IT Helpdesk"
+P15,phishing,Investment scheme lure,"Subject: Exclusive staff investment programme - 18% monthly return
+
+Dear valued colleague,
+As a selected staff member you can join our private digital asset programme with a guaranteed 18% monthly return. Places are limited to the first 50 applicants. Register today: https://hsbc-staff-invest.io/join
+
+Wealth Opportunities Desk"
+L01,legitimate,Planned email maintenance,"Subject: Planned maintenance - email service, Saturday 02:00-04:00 HKT
+
+Dear colleagues,
+The email service will be unavailable this Saturday from 02:00 to 04:00 HKT for planned maintenance. No action is needed. Messages sent during the window will be delivered once the service is back.
+
+Technology Operations"
+L02,legitimate,Mandatory e-learning reminder,"Subject: Reminder - Financial Crime Risk e-learning due 15 December
+
+Hi team,
+A friendly reminder that the annual Financial Crime Risk e-learning must be completed by 15 December. You can find it under My Learning on the intranet. It takes about 40 minutes.
+
+Thanks,
+Compliance Training"
+L03,legitimate,Stand-up meeting notes,"Subject: Notes from Tuesday's fraud analytics stand-up
+
+Hi all,
+Key points from today:
+- Card-fraud rule tuning is on track for release next week.
+- David to share the false-positive analysis by Thursday.
+- Next stand-up moves to 9:30am.
+
+Thanks,
+Priya"
+L04,legitimate,Public holiday calendar,"Subject: 2027 public holiday calendar
+
+Dear all,
+Please note the 2027 general holidays when planning leave and project milestones. The official list is published by the government: https://www.gov.hk/en/about/abouthk/holiday/2027.htm
+
+HR Operations"
+L05,legitimate,Town hall invitation,"Subject: Invitation - Q4 Technology town hall
+
+You are invited to the Q4 Technology town hall on 12 December, 4:00-5:00pm HKT. Join on Teams: https://teams.microsoft.com/l/meetup-join/19%3ameeting_Q4TownHall%40thread.v2/0
+Questions can be submitted in the meeting chat.
+
+CTO Office"
+L06,legitimate,Expense policy update,"Subject: Updated travel and expense policy from 1 January
+
+Dear colleagues,
+From 1 January the daily meal allowance for business travel in Asia increases to HK$450, and all claims must be submitted within 30 days. The full policy is attached for reference.
+
+Finance Policy Team"
+L07,legitimate,Team lunch,"Subject: Team lunch on Friday
+
+Hi everyone,
+To celebrate the end of the audit, let's have lunch on Friday at 12:30 at the dim sum place on Queen's Road. Please reply by Wednesday if you can join so I can book a table.
+
+Cheers,
+Tom"
+L08,legitimate,Customer case escalation,"Subject: Case 55120 - card blocked overseas, review by end of day
+
+Hi Kelvin,
+The customer in case 55120 reports that her card was blocked while travelling in Japan. The block came from a velocity rule. Could you review the alert history and confirm whether we can lift it today?
+
+Thanks,
+Amy (Customer Care)"
+L09,legitimate,Security awareness newsletter,"Subject: Security tip of the month - spotting fake login pages
+
+Dear colleagues,
+This month's tip: always check the web address before you sign in, and report suspicious emails with the Report button. More advice for customers is on our public site: https://www.hsbc.com.hk/help/security/
+
+Cybersecurity Awareness Team"
+L10,legitimate,Password policy change notice,"Subject: Password policy change from 1 January
+
+Dear all,
+From 1 January, new passwords must have at least 14 characters. You do not need to do anything now; you will be asked to choose a longer password the next time your password expires. IT will never ask for your password by email.
+
+IT Security"
+L11,legitimate,Payslip available,"Subject: Your November payslip is available
+
+Dear colleague,
+Your November payslip is now available in the HR self-service portal on the intranet. Salaries will be credited on 30 November. Contact HR Direct on extension 8000 if you have questions.
+
+Payroll Services"
+L12,legitimate,Vendor contract review,"Subject: Draft MSA from vendor - comments before Wednesday
+
+Hi Grace,
+Attached is the vendor's draft master services agreement for the SIEM renewal. Could you check the data-protection clauses before our call on Wednesday? Legal has already reviewed sections 1 to 6.
+
+Best,
+Raymond"
+L13,legitimate,Project status update,"Subject: Weekly status - SOC automation project (green)
+
+Hi all,
+Status is green. This week we finished the alert de-duplication rules and started user testing with two analysts. Next week: playbook for phishing reports. No new risks.
+
+Regards,
+Joanne"
+L14,legitimate,Conference registration confirmation,"Subject: Registration confirmed - Hong Kong FinTech Week 2026
+
+Thank you for registering for Hong Kong FinTech Week 2026. Your badge will be sent one week before the event. Programme and venue details: https://www.fintechweekhk.com/
+
+FinTech Week Organising Team"
+L15,legitimate,Client meeting reschedule,"Subject: Can we move Thursday's meeting to 10am?
+
+Hi Daniel,
+Something came up on our side. Could we move Thursday's review to 10am instead of 2pm? The Zoom link stays the same: https://zoom.us/j/93715520391
+
+Kind regards,
+Mei Ling Chan"

@@ -8,17 +8,18 @@ from pathlib import Path
 SEED = 42
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
+RAW_DIR = DATA_DIR / "raw"          # downloaded source files (not in git)
 RESULTS_DIR = ROOT / "results"
 MODELS_DIR = ROOT / "models"
 
 # ---------------------------------------------------------------- datasets
-# (repo id, pinned commit, files, text column). Pinning the commit keeps every
-# split identical when the graders re-run prepare_data.py.
+# (repo id, pinned commit, files, [text column, label column]). Pinning the
+# commit keeps every split identical when the graders re-run prepare_data.py.
 EMAIL_DATASET = ("zefang-liu/phishing-email-dataset", "34085a032c123ca237f314a01a67909cdea35e34",
-                 ["Phishing_Email.csv"], "Email Text")
+                 ["Phishing_Email.csv"], ["Email Text", "Email Type"])
 EMAIL_LABELS = {"Safe Email": 0, "Phishing Email": 1}
 URL_DATASET = ("kmack/Phishing_urls", "ef1558ba51b6b3e1a2c264ec8227be0a08736e10",
-               ["data/test-00000-of-00001-4d6cbda5297196e7.parquet"], "text")
+               ["data/test-00000-of-00001-4d6cbda5297196e7.parquet"], ["text", "label"])  # 1 = phishing
 VAL_SHARE = 0.10        # share of the non-test emails kept for validation
 URL_TEST_SIZE = 1000    # URLs sampled for the Pipeline 2 test set
 
@@ -51,35 +52,35 @@ URL_CANDIDATES = {
 }
 
 # Public training data of every screened model, used for the leakage check:
-# model -> (pipeline, (repo id, pinned commit, files, text column)).
+# model -> (pipeline, (repo id, pinned commit, files, [text column])).
 # aamoshdahal was trained on a Kaggle copy of these corpora; the Hub dataset
 # below is the closest public proxy (Enron, Ling, CEAS, SpamAssassin, TREC).
 TRAINING_DATA = {
     "cybersectony/phishing-email-detection-distilbert_v2.4.1": ("email", (
         "cybersectony/PhishingEmailDetectionv2.0", "afba38f4a7ffbe89259ab68ae7c6426f944496cc",
-        ["data/train-00000-of-00001.parquet", "data/validation-00000-of-00001.parquet"], "content")),
+        ["data/train-00000-of-00001.parquet", "data/validation-00000-of-00001.parquet"], ["content"])),
     "aamoshdahal/email-phishing-distilbert-finetuned": ("email", (
         "puyang2025/seven-phishing-email-datasets", "b7f3f8d99ebd4fd0af0a5afe027420e53f08d1a4",
-        ["train.parquet"], "text")),
+        ["train.parquet"], ["text"])),
     "mshenoda/roberta-spam": ("email", (
         "mshenoda/spam-messages", "1a15c873c18e04dca75e2a109778e5ddf85d6a50",
-        ["spam_messages_train.csv", "spam_messages_val.csv", "spam_messages_test.csv"], "text")),
+        ["spam_messages_train.csv", "spam_messages_val.csv", "spam_messages_test.csv"], ["text"])),
     # screened but excluded (see results/leakage_screening.csv)
     "ealvaradob/bert-finetuned-phishing": ("email", (
         "ealvaradob/phishing-dataset", "55caf9af01ae498d68ff44886ff69a4b165eb54b",
-        ["texts.json"], "text")),
+        ["texts.json"], ["text"])),
     "mrm8488/bert-tiny-finetuned-enron-spam-detection": ("email", (
         "SetFit/enron_spam", "1916f66c89d52221ae33eb57d44498b4f3a5df22",
-        ["train.jsonl", "test.jsonl"], "text")),
+        ["train.jsonl", "test.jsonl"], ["text"])),
     "CrabInHoney/urlbert-tiny-v4-phishing-classifier": ("url", (
         "ealvaradob/phishing-dataset", "55caf9af01ae498d68ff44886ff69a4b165eb54b",
-        ["urls.json"], "text")),
+        ["urls.json"], ["text"])),
     "kmack/malicious-url-detection": ("url", (
         "kmack/Phishing_urls", "ef1558ba51b6b3e1a2c264ec8227be0a08736e10",
-        ["data/train-00000-of-00001-d8afc95a165ea87b.parquet"], "text")),
+        ["data/train-00000-of-00001-d8afc95a165ea87b.parquet"], ["text"])),
     "imanoop7/bert-phishing-detector": ("url", (
         "imanoop7/phishing_url_classification", "0118cd4920124470ef743e17317c8a2e40cd5689",
-        ["phishing_dataset.csv"], "text")),
+        ["phishing_dataset.csv"], ["text"])),
 }
 
 # ------------------------------------------------------------- inference
