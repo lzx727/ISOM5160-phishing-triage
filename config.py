@@ -90,7 +90,7 @@ BATCH_SIZE = 32
 PHISHING_THRESHOLD = 0.50   # score >= threshold -> phishing / high-risk URL
 
 # ------------------------------------------------------------ fine-tuning
-BASE_EMAIL_MODEL = None     # set after compare_models.py (step 3)
+BASE_EMAIL_MODEL = "aamoshdahal/email-phishing-distilbert-finetuned"   # chosen in step 3
 FT_EPOCHS = 2
 FT_LEARNING_RATE = 2e-5
 FT_BATCH_SIZE = 16
@@ -99,6 +99,6 @@ FINETUNED_HUB_ID = "lzx727/isom5160-phishing-email-triage"   # Hugging Face repo
 FINETUNED_LABELS = {"legitimate": 0, "phishing": 1}
 
 # ------------------------------------------------------------------- app
-APP_URL_MODEL = None        # set after compare_models.py (step 3)
+APP_URL_MODEL = "kmack/malicious-url-detection"                         # chosen in step 3
 MAX_EMAIL_CHARS = 20_000    # input validation limit
 MAX_URLS = 20               # URLs scored per email (protects the free CPU)
