@@ -102,6 +102,21 @@ def main():
     false_alarms = int((live["error_type"] == "false alarm").sum())
     c1_met = ft["accuracy"] >= 0.95 and ft["recall"] >= 0.95
     c2_met = correct >= 27 and missed <= 1
+    rescued = live[(live["true_label"] == "phishing") & ~live["email_model_alone_correct"] & live["correct"]]
+    check_path = C.RESULTS_DIR / "live_app_check.csv"
+    check = pd.read_csv(check_path) if check_path.exists() else None
+    browser_note = ("" if check is None else f" Browser check at {check['app_url'].iloc[0]}: identical output "
+                    f"for {int(check['matches_script'].sum())} of {len(check)} emails (live_app_check.py).")
+    conclusion = (
+        f"(i) Both success criteria are met. On {int(ft['test_samples'])} unseen emails the fine-tuned model reaches "
+        f"accuracy {ft['accuracy']:.3f} and phishing recall {ft['recall']:.3f} (pretrained: {base['accuracy']:.3f} / "
+        f"{base['recall']:.3f}), and in the app {correct} of {len(live)} new emails are triaged correctly, with "
+        f"{missed} missed phishing emails. The URL pipeline caught {len(rescued)} phishing emails that the email model "
+        f"alone passed. (ii) Not yet achieved: {false_alarms} false alarms, both on legitimate links the URL model "
+        "scored as malicious (HSBC's own security page and a Zoom link); the email model misses some modern lures, and the "
+        "live tests are only 30 emails written by the team. (iii) HSBC's SOC could use the app as a first-pass "
+        "triage of staff-reported emails: High = quarantine and block, Medium = analyst review, Low = release; an "
+        "allow-list of HSBC domains and retraining on SOC-labelled reports are the next steps.")
 
     wb = Workbook()
     w = Writer(wb.active)
@@ -155,14 +170,14 @@ def main():
 
     w.text("Experiment: assessing overall application performance", "section", 22)
     w.put(["Deployed app", f"Pipeline 1 = {C.FINETUNED_HUB_ID} (fine-tuned); Pipeline 2 = {C.APP_URL_MODEL}. "
-           "Deployed from GitHub to Streamlit Community Cloud (app.py)."], height=36, span=True)
+           "Deployed from GitHub to Streamlit Community Cloud (app.py)." + browser_note], height=48, span=True)
     w.text(f"Live app tests - {len(live)} new realistic emails "
            f"({(live['true_label'] == 'phishing').sum()} phishing, {(live['true_label'] == 'legitimate').sum()} legitimate)", "sub")
     w.put(["Test sample", "Input (subject line)", "Truth", "Output", "Correct or not", "", "", "Error type / note"],
           style="head")
     for r in live.itertuples():
         subject = tests.loc[r.id, "email_text"].split("\n")[0].removeprefix("Subject: ")
-        output = f"{r.risk_level} ({r.verdict} {r.confidence:.0%}; {r.high_risk_links}/{r.links} risky links)"
+        output = f"{r.risk_level} ({r.verdict} {r.confidence_shown}; {r.high_risk_links}/{r.links} risky links)"
         w.put([r.id, subject, r.true_label, output, "Correct" if r.correct else "Incorrect", "", "",
                r.error_type if isinstance(r.error_type, str) else "-"], height=30)
     w.put(["Live-app accuracy", f"{correct} out of {len(live)}", "Rate", round(correct / len(live), 3),
@@ -177,7 +192,7 @@ def main():
            f"{correct}/{len(live)} correct; {missed} missed phishing, {false_alarms} false alarms."], height=36, span=True)
     w.gap()
     w.text("Evidence-based conclusion", "sub")
-    w.text(NOTES.get("conclusion", ""), "note", 90)
+    w.text(conclusion, "note", 120)
     wb.save(OUT)
     print(f"Saved {OUT}")
 

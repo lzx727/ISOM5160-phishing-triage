@@ -92,16 +92,17 @@ def main():
     LEVEL_BOX[result["level"]](result["summary"])
     high_links = sum(u["Risk"] == "High" for u in result["urls"])
     st.subheader("Summary")
-    st.dataframe(pd.DataFrame([
+    st.table(pd.DataFrame([
         {"Check": "Email content (Pipeline 1)", "Result": result["verdict"],
          "Confidence": f"{result['confidence']:.0%}"},
         {"Check": "Links (Pipeline 2)", "Result": f"{high_links} of {len(result['urls'])} high risk",
-         "Confidence": "see table below" if result["urls"] else "-"},
-        {"Check": "Overall risk level", "Result": result["level"], "Confidence": "-"},
-    ]), hide_index=True)
+         "Confidence": "see table below" if result["urls"] else "\u2014"},
+        {"Check": "Overall risk level", "Result": result["level"], "Confidence": "\u2014"},
+    ]).set_index("Check"))
     st.subheader("Links found")
+    st.caption("Links are shown defanged (hxxp, [.]) so they cannot be opened by mistake.")
     if result["urls"]:
-        st.dataframe(pd.DataFrame(result["urls"]), hide_index=True)
+        st.table(pd.DataFrame(result["urls"]).set_index("URL"))
     else:
         st.info("No links were found in this email.")
 

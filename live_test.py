@@ -24,7 +24,8 @@ def main():
         is_phishing, flagged = t.true_label == "phishing", result["level"] != "Low"
         rows.append({
             "id": t.id, "scenario": t.scenario, "true_label": t.true_label,
-            "verdict": result["verdict"], "confidence": round(result["confidence"], 3),
+            "verdict": result["verdict"], "confidence": round(result["confidence"], 4),
+            "confidence_shown": f"{result['confidence']:.0%}",          # exactly as the app prints it
             "links": len(result["urls"]),
             "high_risk_links": sum(u["Risk"] == "High" for u in result["urls"]),
             "risk_level": result["level"],

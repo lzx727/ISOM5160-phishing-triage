@@ -40,6 +40,11 @@ def extract_urls(text, limit=C.MAX_URLS):
     return list(urls)[:limit]
 
 
+def defang(url):
+    """Show a URL so it cannot be clicked by mistake (hxxp, [.]), a common SOC convention."""
+    return url.replace("http", "hxxp", 1).replace(".", "[.]")
+
+
 def finetuned_source():
     """The local fine-tuned folder when it exists (after finetune.py), else the Hub copy."""
     return str(C.FINETUNED_DIR) if C.FINETUNED_DIR.exists() else C.FINETUNED_HUB_ID
@@ -64,7 +69,7 @@ def triage(text, email_clf, url_clf):
     level = RISK_LEVELS[int(is_phishing) + int(any(risky))]
     verdict = "PHISHING" if is_phishing else "LEGITIMATE"
     confidence = email_score if is_phishing else 1 - email_score
-    url_rows = [{"URL": u, "Risk": "High" if r else "Low", "Confidence": f"{(s if r else 1 - s):.0%}"}
+    url_rows = [{"URL": defang(u), "Risk": "High" if r else "Low", "Confidence": f"{(s if r else 1 - s):.0%}"}
                 for u, s, r in zip(urls, url_scores, risky)]
     summary = (f"Verdict: {verdict} ({confidence:.0%} confidence). Risk level: {level}. "
                f"{sum(risky)} of {len(urls)} link(s) look malicious. {ADVICE[level]}")

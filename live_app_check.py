@@ -54,19 +54,20 @@ def main():
     rows = []
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome", headless=True)
-        page = browser.new_page(viewport={"width": 1280, "height": 1000})
+        page = browser.new_page(viewport={"width": 1280, "height": 1500})   # tall: the app scrolls inside
         for t in pd.read_csv(C.DATA_DIR / "live_test_emails.csv").itertuples():
             try:
                 verdict, confidence, level = check_email(page, url, t.email_text)
             except Exception as err:                   # record the failure, keep testing
                 print(f"{t.id}: failed ({err})")
-                rows.append({"id": t.id, "app_verdict": "error", "app_risk_level": "error", "matches_script": False})
+                rows.append({"id": t.id, "app_url": url, "app_verdict": "error", "app_risk_level": "error", "matches_script": False})
                 continue
             if t.id in SCREENSHOTS:
+                app_frame(page).get_by_text("Overall risk level").wait_for(timeout=TIMEOUT_MS)
                 page.screenshot(path=shots / SCREENSHOTS[t.id], full_page=True)
             ref = expected.loc[t.id]
             same = verdict == ref["verdict"] and level == ref["risk_level"]
-            rows.append({"id": t.id, "app_verdict": verdict, "app_confidence": int(confidence) / 100,
+            rows.append({"id": t.id, "app_url": url, "app_verdict": verdict, "app_confidence": int(confidence) / 100,
                          "app_risk_level": level, "matches_script": same})
             print(f"{t.id}: {level:6s} {verdict:10s} {confidence:>3s}%  {'same as live_test.py' if same else 'DIFFERENT'}")
         browser.close()
