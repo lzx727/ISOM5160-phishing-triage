@@ -98,10 +98,10 @@ def main():
         {"Check": "Links (Pipeline 2)", "Result": f"{high_links} of {len(result['urls'])} high risk",
          "Confidence": "see table below" if result["urls"] else "-"},
         {"Check": "Overall risk level", "Result": result["level"], "Confidence": "-"},
-    ]), hide_index=True, use_container_width=True)
+    ]), hide_index=True)
     st.subheader("Links found")
     if result["urls"]:
-        st.dataframe(pd.DataFrame(result["urls"]), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(result["urls"]), hide_index=True)
     else:
         st.info("No links were found in this email.")
 
