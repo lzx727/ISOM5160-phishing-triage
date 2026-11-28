@@ -13,7 +13,7 @@ import config as C
 
 OUT = C.ROOT / "Experimental_results.xlsx"
 APP_URL = "(add the public Streamlit app URL)"
-GITHUB_URL = "(add the GitHub repository URL)"
+GITHUB_URL = C.GITHUB_URL
 FILLS = {name: PatternFill("solid", fgColor=rgb) for name, rgb in
          {"section": "FFC000", "sub": "FFE699", "label": "F2F2F2", "value": "FFF8E7"}.items()}
 WIDTHS = [26, 50, 14, 14, 16, 14, 14, 52]

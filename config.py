@@ -97,6 +97,7 @@ FT_BATCH_SIZE = 16
 FINETUNED_DIR = MODELS_DIR / "phishing-email-finetuned"
 FINETUNED_HUB_ID = "lzx727/isom5160-phishing-email-triage"   # Hugging Face repo
 FINETUNED_LABELS = {"legitimate": 0, "phishing": 1}
+GITHUB_URL = "https://github.com/lzx727/isom5160-phishing-triage"   # code repo (model card, workbook)
 
 # ------------------------------------------------------------------- app
 APP_URL_MODEL = "kmack/malicious-url-detection"                         # chosen in step 3

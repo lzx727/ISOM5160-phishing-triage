@@ -41,13 +41,47 @@ def compute_metrics(eval_pred):
             "f1": f1_score(labels, preds)}
 
 
+def model_card():
+    """Hub README; every number is read from the result files (needs evaluate_finetuned.py)."""
+    rows = pd.read_csv(C.RESULTS_DIR / "dataset_summary.csv").query("dataset == 'email'").set_index("stage")["rows"]
+    cols = ["version", "accuracy", "precision", "recall", "f1", "false_positive_rate",
+            "missed_phishing", "false_alarms"]
+    results = pd.read_csv(C.RESULTS_DIR / "pretrained_vs_finetuned.csv")[cols]
+    table = "\n".join("| " + " | ".join(map(str, r)) + " |"
+                      for r in [cols, ["---"] * len(cols), *results.itertuples(index=False)])
+    base, data = C.BASE_EMAIL_MODEL, C.EMAIL_DATASET[0]
+    return f"""---
+base_model: {base}
+datasets: [{data}]
+language: [en]
+pipeline_tag: text-classification
+---
+# Phishing email triage model (ISOM5160 course project)
+
+Labels `legitimate` / `phishing`. Fine-tuned from [{base}](https://huggingface.co/{base})
+for a Streamlit app that helps SOC analysts triage reported emails. Code: {C.GITHUB_URL}
+
+- Training: {rows['train']:,} emails from [{data}](https://huggingface.co/datasets/{data}),
+  {C.FT_EPOCHS} epochs, learning rate {C.FT_LEARNING_RATE}, batch size {C.FT_BATCH_SIZE},
+  inputs truncated to {C.EMAIL_MAX_TOKENS} tokens; best epoch chosen by F1 on {rows['val']:,} validation emails.
+- Test: {rows['test']:,} held-out emails that were not in the training data of any candidate model.
+
+{table}
+
+Built for teaching; not for production use. Not affiliated with HSBC.
+"""
+
+
 def upload():
-    """Upload the saved model folder to the Hub as a public model repo."""
+    """Upload the saved model folder and its model card to the Hub as a public model repo."""
     try:
         api = HfApi()
         api.create_repo(C.FINETUNED_HUB_ID, exist_ok=True)
         api.upload_folder(folder_path=C.FINETUNED_DIR, repo_id=C.FINETUNED_HUB_ID,
                           commit_message="Upload fine-tuned phishing email model")
+        if (C.RESULTS_DIR / "pretrained_vs_finetuned.csv").exists():
+            api.upload_file(path_or_fileobj=model_card().encode(), path_in_repo="README.md",
+                            repo_id=C.FINETUNED_HUB_ID, commit_message="Add model card")
         print(f"Uploaded to https://huggingface.co/{C.FINETUNED_HUB_ID}")
     except Exception as err:          # most often: not logged in, or wrong user name
         print(f"Upload failed ({err}). Run `hf auth login`, then `python finetune.py --upload-only`.")
