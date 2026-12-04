@@ -10,6 +10,8 @@ The app gives a first-pass triage of emails that staff report as suspicious:
 | 1 | text-classification | fine-tuned email model (see `config.FINETUNED_HUB_ID`) | is the email text phishing? |
 | 2 | text-classification | pretrained URL model (see `config.APP_URL_MODEL`) | is each link in the email malicious? |
 
+**Live app:** https://isom5160-phishing-triage.streamlit.app · **Fine-tuned model:** https://huggingface.co/lzx727/isom5160-phishing-email-triage
+
 The two signals are combined into **High / Medium / Low** risk, with a one-sentence action and tables for the analyst.
 
 ## Files

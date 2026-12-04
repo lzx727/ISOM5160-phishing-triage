@@ -24,16 +24,17 @@ TIMEOUT_MS = 180_000            # the first email also waits for the models to l
 
 def app_frame(page):
     """Streamlit Cloud shows the app inside an iframe; locally it is the page itself."""
-    for frame in page.frames:
-        if frame.get_by_role("button", name="Analyse email").count():
-            return frame
-    return page.main_frame
+    for _ in range(TIMEOUT_MS // 1000):
+        for frame in page.frames:
+            if frame.get_by_role("button", name="Analyse email").count():
+                return frame
+        page.wait_for_timeout(1000)
+    raise TimeoutError("the app did not load")
 
 
 def check_email(page, url, email_text):
     """Fresh session per email, so every result on screen belongs to this email."""
     page.goto(url)
-    page.get_by_role("button", name="Analyse email").first.wait_for(timeout=TIMEOUT_MS)
     app = app_frame(page)
     box = app.get_by_label("Reported email (subject and body)")
     box.fill(email_text)

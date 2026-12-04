@@ -12,8 +12,6 @@ from openpyxl.styles import Alignment, Font, PatternFill
 import config as C
 
 OUT = C.ROOT / "Experimental_results.xlsx"
-APP_URL = "(add the public Streamlit app URL)"
-GITHUB_URL = C.GITHUB_URL
 FILLS = {name: PatternFill("solid", fgColor=rgb) for name, rgb in
          {"section": "FFC000", "sub": "FFE699", "label": "F2F2F2", "value": "FFF8E7"}.items()}
 WIDTHS = [26, 50, 14, 14, 16, 14, 14, 52]
@@ -129,7 +127,7 @@ def main():
     for label, value in [("Group number", "[XX]"),
                          ("Project title", "Phishing Email Triage for HSBC Hong Kong SOC Analysts"),
                          ("Company", "HSBC Hong Kong - https://www.hsbc.com.hk"),
-                         ("Streamlit Cloud app URL", APP_URL), ("GitHub repository URL", GITHUB_URL),
+                         ("Streamlit Cloud app URL", C.APP_URL), ("GitHub repository URL", C.GITHUB_URL),
                          ("Fine-tuned model URL", f"https://huggingface.co/{C.FINETUNED_HUB_ID}")]:
         w.put([label, value], span=True)
     w.gap()
