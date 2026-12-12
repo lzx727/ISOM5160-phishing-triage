@@ -106,7 +106,7 @@ def model_card():
     """Hub README; every number is read from the result files (needs evaluate_finetuned.py)."""
     rows = pd.read_csv(C.RESULTS_DIR / "dataset_summary.csv").query("dataset == 'email'").set_index("stage")["rows"]
     cols = ["version", "accuracy", "precision", "recall", "f1", "false_positive_rate",
-            "missed_phishing", "false_alarms"]
+            "missed_phishing", "false_alarms", "accuracy_classic", "accuracy_modern"]
     results = pd.read_csv(C.RESULTS_DIR / "pretrained_vs_finetuned.csv")[cols]
     table = "\n".join("| " + " | ".join(map(str, r)) + " |"
                       for r in [cols, ["---"] * len(cols), *results.itertuples(index=False)])
@@ -127,6 +127,7 @@ for a Streamlit app that helps SOC analysts triage reported emails. Code: {C.GIT
   {C.FT_EPOCHS} epochs, learning rate {C.FT_LEARNING_RATE}, batch size {C.FT_BATCH_SIZE},
   inputs truncated to {C.EMAIL_MAX_TOKENS} tokens; best epoch chosen by F1 on {rows['val']:,} validation emails.
 - Test: {rows['test']:,} held-out emails that were not in the training data of any candidate model.
+  The modern emails are LLM-generated, so their accuracy is likely optimistic.
 
 {table}
 
