@@ -1,0 +1,9 @@
+pipeline,model,training_data,our_rows_seen,share_seen,candidate
+email,cybersectony/phishing-email-detection-distilbert_v2.4.1,cybersectony/PhishingEmailDetectionv2.0,12717,0.7438,True
+email,aamoshdahal/email-phishing-distilbert-finetuned,puyang2025/seven-phishing-email-datasets,3606,0.2109,True
+email,mshenoda/roberta-spam,mshenoda/spam-messages,2109,0.1234,True
+email,ealvaradob/bert-finetuned-phishing,ealvaradob/phishing-dataset,17097,1.0,False
+email,mrm8488/bert-tiny-finetuned-enron-spam-detection,SetFit/enron_spam,9569,0.5597,False
+url,CrabInHoney/urlbert-tiny-v4-phishing-classifier,ealvaradob/phishing-dataset,49904,0.7191,True
+url,kmack/malicious-url-detection,kmack/Phishing_urls,13263,0.1911,True
+url,imanoop7/bert-phishing-detector,imanoop7/phishing_url_classification,3,0.0,True

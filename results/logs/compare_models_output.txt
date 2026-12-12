@@ -1,0 +1,24 @@
+Device set to use cpu
+Token indices sequence length is longer than the specified maximum sequence length for this model (656 > 512). Running this sequence through the model will result in indexing errors
+Device set to use cpu
+Token indices sequence length is longer than the specified maximum sequence length for this model (656 > 512). Running this sequence through the model will result in indexing errors
+Device set to use cpu
+Token indices sequence length is longer than the specified maximum sequence length for this model (671 > 512). Running this sequence through the model will result in indexing errors
+Device set to use cpu
+Token indices sequence length is longer than the specified maximum sequence length for this model (104 > 64). Running this sequence through the model will result in indexing errors
+Device set to use cpu
+Device set to use cpu
+Hardware: arm, CPU threads = 6
+Pipeline 1 - email: evaluating cybersectony/phishing-email-detection-distilbert_v2.4.1 on 3849 samples ...
+Pipeline 1 - email: evaluating aamoshdahal/email-phishing-distilbert-finetuned on 3849 samples ...
+Pipeline 1 - email: evaluating mshenoda/roberta-spam on 3849 samples ...
+Pipeline 2 - URL: evaluating CrabInHoney/urlbert-tiny-v4-phishing-classifier on 1000 samples ...
+Pipeline 2 - URL: evaluating kmack/malicious-url-detection on 1000 samples ...
+Pipeline 2 - URL: evaluating imanoop7/bert-phishing-detector on 1000 samples ...
+                                                  model  params_millions  test_samples  accuracy  precision  recall     f1  false_positive_rate  missed_phishing  false_alarms  runtime_seconds  ms_per_sample  share_truncated  accuracy_classic  recall_classic  accuracy_modern  recall_modern
+cybersectony/phishing-email-detection-distilbert_v2.4.1             67.0          3849    0.9309     0.8905  0.9310 0.9103               0.0692              100           166             71.2           18.5           0.5789            0.9864          0.9811           0.7013         0.8347
+        aamoshdahal/email-phishing-distilbert-finetuned             67.0          3849    0.9371     0.9054  0.9303 0.9177               0.0588              101           141             71.4           18.5           0.5789            0.9864          0.9853           0.7333         0.8246
+                                  mshenoda/roberta-spam            124.6          3849    0.9067     0.8582  0.9014 0.8792               0.0900              143           216            141.7           36.8           0.5804            0.9561          0.9780           0.7027         0.7540
+        CrabInHoney/urlbert-tiny-v4-phishing-classifier              3.7          1000    0.4950     0.4484  0.9303 0.6052               0.8151               29           476              1.0            1.0           0.1650               NaN             NaN              NaN            NaN
+                          kmack/malicious-url-detection             67.0          1000    0.9240     0.9497  0.8630 0.9043               0.0325               57            19              5.1            5.1           0.0460               NaN             NaN              NaN            NaN
+                        imanoop7/bert-phishing-detector            109.5          1000    0.6660     0.5745  0.7596 0.6542               0.4007              100           234             10.0           10.0           0.0460               NaN             NaN              NaN            NaN

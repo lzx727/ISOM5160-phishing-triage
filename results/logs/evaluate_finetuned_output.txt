@@ -1,0 +1,9 @@
+Device set to use cpu
+Token indices sequence length is longer than the specified maximum sequence length for this model (656 > 512). Running this sequence through the model will result in indexing errors
+Device set to use cpu
+Token indices sequence length is longer than the specified maximum sequence length for this model (656 > 512). Running this sequence through the model will result in indexing errors
+Evaluating pretrained model: aamoshdahal/email-phishing-distilbert-finetuned
+Evaluating fine-tuned model: <repo>/models/phishing-email-finetuned
+   version                                           model  params_millions  test_samples  accuracy  precision  recall     f1  false_positive_rate  missed_phishing  false_alarms  runtime_seconds  ms_per_sample  share_truncated  accuracy_classic  recall_classic  accuracy_modern  recall_modern
+pretrained aamoshdahal/email-phishing-distilbert-finetuned             67.0          3849    0.9371     0.9054  0.9303 0.9177               0.0588              101           141             71.2           18.5           0.5789            0.9864          0.9853           0.7333         0.8246
+fine-tuned           lzx727/isom5160-phishing-email-triage             67.0          3849    0.9940     0.9938  0.9903 0.9921               0.0038               14             9             71.2           18.5           0.5789            0.9929          0.9864           0.9987         0.9980

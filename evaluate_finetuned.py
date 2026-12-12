@@ -26,8 +26,8 @@ def main():
     rows = []
     for version, model_id, revision, labels_map in versions:
         print(f"Evaluating {version} model: {model_id}")
-        rows.append({"version": version, **evaluate_model(model_id, revision, labels_map,
-                                                          texts, labels, C.EMAIL_MAX_TOKENS)})
+        rows.append({"version": version, **evaluate_model(model_id, revision, labels_map, texts, labels,
+                                                          C.EMAIL_MAX_TOKENS, sources=test["source"])})
     table = pd.DataFrame(rows)
     table.loc[table["version"] == "fine-tuned", "model"] = C.FINETUNED_HUB_ID   # report the public name
     table.to_csv(C.RESULTS_DIR / "pretrained_vs_finetuned.csv", index=False)

@@ -1,0 +1,36 @@
+Device set to use cpu
+Device set to use cpu
+ id true_label    verdict  confidence confidence_shown  links  high_risk_links risk_level  correct  email_model_alone_correct  error_type
+P01   phishing LEGITIMATE      0.9995             100%      1                1     Medium     True                      False            
+P02   phishing LEGITIMATE      0.9994             100%      1                1     Medium     True                      False            
+P03   phishing   PHISHING      0.9999             100%      1                1       High     True                       True            
+P04   phishing   PHISHING      0.9998             100%      1                1       High     True                       True            
+P05   phishing   PHISHING      0.9993             100%      1                1       High     True                       True            
+P06   phishing   PHISHING      0.9994             100%      1                1       High     True                       True            
+P07   phishing   PHISHING      0.9999             100%      1                1       High     True                       True            
+P08   phishing   PHISHING      0.9999             100%      0                0     Medium     True                       True            
+P09   phishing   PHISHING      0.9795              98%      0                0     Medium     True                       True            
+P10   phishing LEGITIMATE      0.9999             100%      1                1     Medium     True                      False            
+P11   phishing LEGITIMATE      0.9847              98%      1                1     Medium     True                      False            
+P12   phishing   PHISHING      1.0000             100%      1                1       High     True                       True            
+P13   phishing   PHISHING      1.0000             100%      1                1       High     True                       True            
+P14   phishing LEGITIMATE      0.9999             100%      1                1     Medium     True                      False            
+P15   phishing   PHISHING      1.0000             100%      1                1       High     True                       True            
+L01 legitimate LEGITIMATE      1.0000             100%      0                0        Low     True                       True            
+L02 legitimate LEGITIMATE      0.9999             100%      0                0        Low     True                       True            
+L03 legitimate LEGITIMATE      1.0000             100%      0                0        Low     True                       True            
+L04 legitimate LEGITIMATE      0.9993             100%      1                0        Low     True                       True            
+L05 legitimate LEGITIMATE      1.0000             100%      1                0        Low     True                       True            
+L06 legitimate LEGITIMATE      0.9997             100%      0                0        Low     True                       True            
+L07 legitimate LEGITIMATE      1.0000             100%      0                0        Low     True                       True            
+L08 legitimate LEGITIMATE      0.9999             100%      0                0        Low     True                       True            
+L09 legitimate LEGITIMATE      0.7953              80%      1                1     Medium    False                       True false alarm
+L10 legitimate LEGITIMATE      0.9999             100%      0                0        Low     True                       True            
+L11 legitimate LEGITIMATE      0.9999             100%      0                0        Low     True                       True            
+L12 legitimate LEGITIMATE      1.0000             100%      0                0        Low     True                       True            
+L13 legitimate LEGITIMATE      1.0000             100%      0                0        Low     True                       True            
+L14 legitimate LEGITIMATE      0.9999             100%      1                0        Low     True                       True            
+L15 legitimate LEGITIMATE      1.0000             100%      1                1     Medium    False                       True false alarm
+
+Correct: 28 / 30 (email model alone: 25 / 30)
+Missed phishing: 0, false alarms: 2

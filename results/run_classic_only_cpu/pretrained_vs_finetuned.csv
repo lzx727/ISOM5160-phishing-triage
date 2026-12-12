@@ -1,0 +1,3 @@
+version,model,params_millions,test_samples,accuracy,precision,recall,f1,false_positive_rate,missed_phishing,false_alarms,runtime_seconds,ms_per_sample,share_truncated
+pretrained,aamoshdahal/email-phishing-distilbert-finetuned,67.0,3099,0.9864,0.9711,0.9853,0.9781,0.0131,14,28,58.7,18.9,0.4802
+fine-tuned,lzx727/isom5160-phishing-email-triage,67.0,3099,0.9942,0.9885,0.9927,0.9906,0.0051,7,11,58.6,18.9,0.4802

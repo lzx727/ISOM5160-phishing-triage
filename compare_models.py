@@ -18,8 +18,23 @@ import config as C
 from triage import load_classifier, phishing_scores
 
 
-def evaluate_model(model_id, revision, label_map, texts, labels, max_tokens):
-    """Score one model on a test set -> dict of accuracy, error and speed metrics."""
+def source_scores(labels, preds, sources):
+    """Accuracy and phishing recall for each email source (classic, modern)."""
+    table = pd.DataFrame({"label": labels, "pred": preds, "source": sources})
+    scores = {}
+    for source, rows in table.groupby("source"):
+        phishing = rows[rows["label"] == 1]
+        scores[f"accuracy_{source}"] = round((rows["label"] == rows["pred"]).mean(), 4)
+        scores[f"recall_{source}"] = round((phishing["pred"] == 1).mean(), 4)
+    return scores
+
+
+def evaluate_model(model_id, revision, label_map, texts, labels, max_tokens, sources=None):
+    """Score one model on a test set -> dict of accuracy, error and speed metrics.
+
+    sources (optional) names where each sample comes from; when given, accuracy
+    and recall are also reported per source.
+    """
     clf = load_classifier(model_id, revision)
     lengths = [len(ids) for ids in clf.tokenizer(texts)["input_ids"]]
     phishing_scores(clf, texts[:C.BATCH_SIZE], label_map, max_tokens)   # warm-up, not timed
@@ -31,6 +46,7 @@ def evaluate_model(model_id, revision, label_map, texts, labels, max_tokens):
     tn, fp, fn, tp = confusion_matrix(labels, preds, labels=[0, 1]).ravel()
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn)
+    by_source = source_scores(labels, preds, sources) if sources is not None else {}
     return {
         "model": model_id,
         "params_millions": round(sum(p.numel() for p in clf.model.parameters()) / 1e6, 1),
@@ -45,6 +61,7 @@ def evaluate_model(model_id, revision, label_map, texts, labels, max_tokens):
         "runtime_seconds": round(runtime, 1),
         "ms_per_sample": round(1000 * runtime / len(labels), 1),
         "share_truncated": round(sum(n > max_tokens for n in lengths) / len(lengths), 4),
+        **by_source,
     }
 
 
@@ -60,7 +77,8 @@ def main():
             print(f"{pipeline_name}: evaluating {model_id} on {len(test)} samples ...")
             try:
                 row = evaluate_model(model_id, spec["revision"], spec["labels"],
-                                     test["text"].astype(str).tolist(), test["label"].tolist(), max_tokens)
+                                     test["text"].astype(str).tolist(), test["label"].tolist(), max_tokens,
+                                     sources=test.get("source"))     # None for the URL test set
             except Exception as err:                      # e.g. network error: report, keep going
                 print(f"  ! skipped {model_id}: {err}")
                 continue

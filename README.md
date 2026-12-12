@@ -19,7 +19,7 @@ The two signals are combined into **High / Medium / Low** risk, with a one-sente
 |---|---|---|
 | 1 | `prepare_data.py` | cleaned, leakage-aware splits in `data/`; `results/leakage_screening.csv`, `results/dataset_summary.csv` |
 | 2 | `compare_models.py` | `results/model_comparison.csv` (3 candidates per pipeline) |
-| 4 | `finetune.py` | `models/phishing-email-finetuned/`, `results/finetune_log.csv` (+ Hub upload) |
+| 4 | `finetune.py` | `models/phishing-email-finetuned/`, `results/finetune_log.csv`, `results/finetune_validation.csv`, `results/finetuned_model_fingerprint.csv` (+ Hub upload) |
 | 5 | `evaluate_finetuned.py` | `results/pretrained_vs_finetuned.csv` |
 | 6 | `app.py` (+ `triage.py`) | Streamlit app |
 | 7 | `live_test.py` | `results/live_test_results.csv` (30 new realistic emails) |
@@ -33,12 +33,14 @@ The two signals are combined into **High / Medium / Low** risk, with a one-sente
 pip install -r requirements-dev.txt
 python prepare_data.py        # downloads ~0.6 GB of pinned datasets into data/raw/
 python compare_models.py
-python finetune.py --push     # GPU recommended; run `hf auth login` first for --push
+python finetune.py --push     # runs on the CPU (about 40 min); run `hf auth login` first for --push
 python evaluate_finetuned.py
 python live_test.py
 python build_workbook.py
 ```
 Datasets and models are pinned to exact Hub commits, so the splits and scores are reproducible.
+The email data joins two sources, older spam-style mail (`classic`) and recent workplace-style mail (`modern`); see `config.py`.
+Fine-tuning is fixed to the CPU so a rerun gives the same weights; `python finetune.py --check-hub` compares the saved model with the Hub copy.
 Runtimes depend on the machine (ours: Apple M4 Pro, CPU inference).
 
 ## Deploy (Streamlit Community Cloud)

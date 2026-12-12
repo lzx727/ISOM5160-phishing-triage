@@ -1,0 +1,2 @@
+weights_file,sha256,device,seed,train_minutes
+model.safetensors,4240d88e8c74a2f313993dcec6727a8f22ed7900bd2b7ddc58714ab248fee139,cpu,42,36.0

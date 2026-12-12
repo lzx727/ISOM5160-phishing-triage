@@ -18,6 +18,15 @@ MODELS_DIR = ROOT / "models"
 EMAIL_DATASET = ("zefang-liu/phishing-email-dataset", "34085a032c123ca237f314a01a67909cdea35e34",
                  ["Phishing_Email.csv"], ["Email Text", "Email Type"])
 EMAIL_LABELS = {"Safe Email": 0, "Phishing Email": 1}
+# Second email source. The first one is mostly spam from the 2000s (pills, loans,
+# lottery) against Enron and mailing-list mail, so a model trained on it alone
+# passes today's workplace lures (password expiry, shared file, fake invoice).
+# This set holds recent-style phishing and legitimate business emails written
+# by an LLM; it is already labelled 0 = legitimate, 1 = phishing.
+MODERN_EMAIL_DATASET = ("Dizzzy0x00/LLMGen-Phishing-Email-Dataset", "d717e5457b71cb44dd038dafe6a81cea5e0badab",
+                        ["GPT_Phishing_Email_dataset.csv"], ["content", "label"])
+MODERN_TEST_SHARE = 0.20    # share of the unseen modern emails held out for testing
+CLASSIC, MODERN = "classic", "modern"   # values of the "source" column in the email splits
 URL_DATASET = ("kmack/Phishing_urls", "ef1558ba51b6b3e1a2c264ec8227be0a08736e10",
                ["data/test-00000-of-00001-4d6cbda5297196e7.parquet"], ["text", "label"])  # 1 = phishing
 VAL_SHARE = 0.10        # share of the non-test emails kept for validation
@@ -94,6 +103,16 @@ BASE_EMAIL_MODEL = "aamoshdahal/email-phishing-distilbert-finetuned"   # chosen 
 FT_EPOCHS = 2
 FT_LEARNING_RATE = 2e-5
 FT_BATCH_SIZE = 16
+FT_WEIGHT_DECAY = 0.01
+FT_WARMUP_RATIO = 0.10      # share of steps with a rising learning rate
+FT_LOGGING_STEPS = 50
+FT_BEST_METRIC = "f1"       # validation metric that decides which epoch is kept
+# Train on the CPU even when a GPU is present. GPU maths (CUDA, Apple MPS) gives
+# slightly different weights on each machine, so a GPU run cannot be repeated
+# exactly. With the CPU and SEED fixed, two runs on one computer give the same
+# model file (checked through the SHA-256 written to results/finetuned_model_fingerprint.csv).
+FT_USE_CPU = True
+WEIGHTS_FILE = "model.safetensors"   # the file whose SHA-256 identifies a fine-tuned model
 FINETUNED_DIR = MODELS_DIR / "phishing-email-finetuned"
 FINETUNED_HUB_ID = "lzx727/isom5160-phishing-email-triage"   # Hugging Face repo
 FINETUNED_LABELS = {"legitimate": 0, "phishing": 1}

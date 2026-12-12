@@ -1,7 +1,7 @@
-pipeline,model,params_millions,test_samples,accuracy,precision,recall,f1,false_positive_rate,missed_phishing,false_alarms,runtime_seconds,ms_per_sample,share_truncated
-Pipeline 1 - email,cybersectony/phishing-email-detection-distilbert_v2.4.1,67.0,3099,0.9864,0.975,0.9811,0.9781,0.0112,18,24,38.3,12.4,0.4802
-Pipeline 1 - email,aamoshdahal/email-phishing-distilbert-finetuned,67.0,3099,0.9864,0.9711,0.9853,0.9781,0.0131,14,28,38.1,12.3,0.4802
-Pipeline 1 - email,mshenoda/roberta-spam,124.6,3099,0.9561,0.8903,0.978,0.9321,0.0536,21,115,74.3,24.0,0.4837
-Pipeline 2 - URL,CrabInHoney/urlbert-tiny-v4-phishing-classifier,3.7,1000,0.495,0.4484,0.9303,0.6052,0.8151,29,476,0.9,0.9,0.165
-Pipeline 2 - URL,kmack/malicious-url-detection,67.0,1000,0.924,0.9497,0.863,0.9043,0.0325,57,19,3.3,3.3,0.046
-Pipeline 2 - URL,imanoop7/bert-phishing-detector,109.5,1000,0.666,0.5745,0.7596,0.6542,0.4007,100,234,6.4,6.4,0.046
+pipeline,model,params_millions,test_samples,accuracy,precision,recall,f1,false_positive_rate,missed_phishing,false_alarms,runtime_seconds,ms_per_sample,share_truncated,accuracy_classic,recall_classic,accuracy_modern,recall_modern
+Pipeline 1 - email,cybersectony/phishing-email-detection-distilbert_v2.4.1,67.0,3849,0.9309,0.8905,0.931,0.9103,0.0692,100,166,71.2,18.5,0.5789,0.9864,0.9811,0.7013,0.8347
+Pipeline 1 - email,aamoshdahal/email-phishing-distilbert-finetuned,67.0,3849,0.9371,0.9054,0.9303,0.9177,0.0588,101,141,71.4,18.5,0.5789,0.9864,0.9853,0.7333,0.8246
+Pipeline 1 - email,mshenoda/roberta-spam,124.6,3849,0.9067,0.8582,0.9014,0.8792,0.09,143,216,141.7,36.8,0.5804,0.9561,0.978,0.7027,0.754
+Pipeline 2 - URL,CrabInHoney/urlbert-tiny-v4-phishing-classifier,3.7,1000,0.495,0.4484,0.9303,0.6052,0.8151,29,476,1.0,1.0,0.165,,,,
+Pipeline 2 - URL,kmack/malicious-url-detection,67.0,1000,0.924,0.9497,0.863,0.9043,0.0325,57,19,5.1,5.1,0.046,,,,
+Pipeline 2 - URL,imanoop7/bert-phishing-detector,109.5,1000,0.666,0.5745,0.7596,0.6542,0.4007,100,234,10.0,10.0,0.046,,,,

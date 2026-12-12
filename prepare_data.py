@@ -10,6 +10,13 @@ was trained on. We compare our data with the public training data of every
 screened model (results/leakage_screening.csv) and build each test set only
 from samples that none of the three candidates has seen.
 
+Two email sources are joined (column "source" in every email split):
+  * classic - config.EMAIL_DATASET: every unseen row goes to the test split,
+    the rows a candidate has seen are used for training and validation;
+  * modern  - config.MODERN_EMAIL_DATASET: no candidate has seen these, so a
+    stratified config.MODERN_TEST_SHARE is held out for testing and the rest
+    joins training and validation.
+
 Outputs: data/email_{train,val,test}.csv, data/url_test.csv,
          results/leakage_screening.csv, results/dataset_summary.csv
 """
@@ -67,19 +74,19 @@ def clean(df, key_cols, summary, name):
     return df
 
 
-def screen(df, pipeline_kind, candidates):
-    """Mark rows found in each screened model's training data -> (masks, report rows)."""
+def screen(df, pipeline_kind, candidates, data_name):
+    """Mark rows found in each screened model's training data -> (unseen mask, report rows)."""
     masks, report = {}, []
     for model, (kind, (repo, rev, files, cols)) in C.TRAINING_DATA.items():
         if kind != pipeline_kind:
             continue
-        train_text = load_hub_table(repo, rev, files, cols)[cols[0]].dropna()
+        train_text = training_text(repo, rev, files, cols)
         if kind == "email":
             exact, near = email_keys(train_text)
             masks[model] = df["exact"].isin(exact) | df["near"].isin(near[near != ""])
         else:
             masks[model] = df["key"].isin(url_key(train_text))
-        report.append({"pipeline": kind, "model": model, "training_data": repo,
+        report.append({"pipeline": kind, "our_data": data_name, "model": model, "training_data": repo,
                        "our_rows_seen": int(masks[model].sum()),
                        "share_seen": round(masks[model].mean(), 4),
                        "candidate": model in candidates})
@@ -87,26 +94,55 @@ def screen(df, pipeline_kind, candidates):
     return unseen, report
 
 
+TRAINING_TEXT_CACHE = {}   # (repo, files) -> texts, so each training set is read once
+
+
+def training_text(repo, rev, files, cols):
+    """Texts of one model's training data (kept in memory for the second email source)."""
+    key = (repo, tuple(files))
+    if key not in TRAINING_TEXT_CACHE:
+        TRAINING_TEXT_CACHE[key] = load_hub_table(repo, rev, files, cols)[cols[0]].dropna()
+    return TRAINING_TEXT_CACHE[key]
+
+
+def load_emails(dataset, label_map, source, summary):
+    """Download one email source, give it the shared columns and clean it."""
+    repo, rev, files, (text_col, label_col) = dataset
+    raw = load_hub_table(repo, rev, files, [text_col, label_col])
+    labels = raw[label_col].map(label_map) if label_map else raw[label_col]
+    emails = pd.DataFrame({"source": source, "source_row": raw.index, "text": raw[text_col], "label": labels})
+    emails["exact"], emails["near"] = email_keys(emails["text"])
+    return clean(emails, ["exact", "near"], summary, f"email {source}")
+
+
 def main():
     C.DATA_DIR.mkdir(exist_ok=True)
     C.RESULTS_DIR.mkdir(exist_ok=True)
     summary = []
 
-    # --- Pipeline 1 data: emails --------------------------------------------
-    repo, rev, files, (text_col, label_col) = C.EMAIL_DATASET
-    raw = load_hub_table(repo, rev, files, [text_col, label_col])
-    emails = pd.DataFrame({"source_row": raw.index, "text": raw[text_col],
-                           "label": raw[label_col].map(C.EMAIL_LABELS)})
-    emails["exact"], emails["near"] = email_keys(emails["text"])
-    emails = clean(emails, ["exact", "near"], summary, "email")
+    # --- Pipeline 1 data: emails (two sources) -------------------------------
+    classic = load_emails(C.EMAIL_DATASET, C.EMAIL_LABELS, C.CLASSIC, summary)
+    modern = load_emails(C.MODERN_EMAIL_DATASET, None, C.MODERN, summary)
+    # an email already in the classic source must not come back through the modern one
+    modern = modern[~modern["exact"].isin(classic["exact"]) & ~modern["near"].isin(classic["near"])]
 
-    unseen, email_report = screen(emails, "email", C.EMAIL_CANDIDATES)
-    test = emails[unseen]
-    train, val = train_test_split(emails[~unseen], test_size=C.VAL_SHARE,
-                                  stratify=emails.loc[~unseen, "label"], random_state=C.SEED)
+    classic_unseen, classic_report = screen(classic, "email", C.EMAIL_CANDIDATES, C.CLASSIC)
+    modern_unseen, modern_report = screen(modern, "email", C.EMAIL_CANDIDATES, C.MODERN)
+    email_report = classic_report + modern_report
+
+    modern_rest, modern_test = train_test_split(
+        modern[modern_unseen], test_size=C.MODERN_TEST_SHARE,
+        stratify=modern.loc[modern_unseen, "label"], random_state=C.SEED)
+    test = pd.concat([classic[classic_unseen], modern_test])
+    pool = pd.concat([classic[~classic_unseen], modern[~modern_unseen], modern_rest])
+    # stratify on source and label together, so both splits keep the same mix
+    train, val = train_test_split(pool, test_size=C.VAL_SHARE, random_state=C.SEED,
+                                  stratify=pool["source"] + pool["label"].astype(str))
     for split, part in [("train", train), ("val", val), ("test", test)]:
-        part[["source_row", "text", "label"]].to_csv(C.DATA_DIR / f"email_{split}.csv", index=False)
+        part[["source", "source_row", "text", "label"]].to_csv(C.DATA_DIR / f"email_{split}.csv", index=False)
         summary.append(("email", split, len(part), int(part["label"].sum())))
+        for source, rows in part.groupby("source"):
+            summary.append((f"email {source}", split, len(rows), int(rows["label"].sum())))
 
     # --- Pipeline 2 data: URLs ----------------------------------------------
     repo, rev, files, (text_col, label_col) = C.URL_DATASET
@@ -115,7 +151,7 @@ def main():
     urls["key"] = url_key(urls["text"])
     urls = clean(urls, ["key"], summary, "url")
 
-    unseen, url_report = screen(urls, "url", C.URL_CANDIDATES)
+    unseen, url_report = screen(urls, "url", C.URL_CANDIDATES, "url")
     summary.append(("url", "unseen by all candidates", int(unseen.sum()), int(urls.loc[unseen, "label"].sum())))
     url_test, _ = train_test_split(urls[unseen], train_size=C.URL_TEST_SIZE,
                                    stratify=urls.loc[unseen, "label"], random_state=C.SEED)

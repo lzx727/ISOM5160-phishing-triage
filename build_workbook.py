@@ -19,21 +19,21 @@ TABLE_HEAD = ["Model", "Hugging Face model name", "Accuracy", "Recall (phishing)
               "False-positive rate", "Runtime (s)", "Params (M)", "Notes on errors / business fit"]
 NOTES = {   # short written notes; every number in the sheet is read from results/*.csv
     "cybersectony/phishing-email-detection-distilbert_v2.4.1":
-        "Accurate and fast, but misses more phishing emails than Model 2; 4-label head mixes in URL classes.",
+        "Fast, but lower accuracy and more false alarms than Model 2; 4-label head mixes in URL classes.",
     "aamoshdahal/email-phishing-distilbert-finetuned":
-        "Fewest missed phishing emails at the same size and speed; clean 2-label email head.",
+        "Highest accuracy and fewest false alarms at the same size and speed; clean 2-label email head.",
     "mshenoda/roberta-spam":
-        "Twice as slow and about four times the false alarms; trained on SMS/Telegram spam, not phishing email.",
+        "Twice as slow, with the most missed phishing emails and false alarms; trained on SMS/Telegram spam, not phishing email.",
     "CrabInHoney/urlbert-tiny-v4-phishing-classifier":
         "Fastest, but flags most safe URLs as malicious: unusable for analysts.",
     "kmack/malicious-url-detection":
         "Only candidate with a low false-positive rate; fast enough for 20 links per email.",
     "imanoop7/bert-phishing-detector":
         "Trained on synthetic URLs; does not generalise (high false-positive rate).",
-    "p1_why": ("Picked for fine-tuning. It ties Model 1 on accuracy but misses fewer phishing emails; for a bank a "
-               "missed phishing email costs far more than one extra analyst review. Same size and CPU speed as Model 1, "
-               "and its plain two-label email head can be fine-tuned as is. Model 3 is twice as slow with about four "
-               "times the false alarms."),
+    "p1_why": ("Picked for fine-tuning. It has the highest accuracy and the fewest false alarms of the three, and it "
+               "misses about as many phishing emails as Model 1. Same size and CPU speed as Model 1, and its plain "
+               "two-label email head can be fine-tuned as is. Model 3 is twice as slow and worst on both error types. "
+               "All three are weak on the modern emails, which is the gap that fine-tuning has to close."),
     "p2_why": ("Picked for the app. The other two flag a large share of safe URLs, which would bury analysts in false "
                "alarms. It scores a URL in a few milliseconds on CPU. Caveat: the test URLs come from the same source "
                "as its training data (different URLs), and it misses some malicious links, which Pipeline 1 partly covers."),
@@ -124,7 +124,7 @@ def main():
            "Test sets contain only samples that no candidate model was trained on.", height=30)
     w.gap()
     w.text("Project details", "sub")
-    for label, value in [("Group number", "[XX]"),
+    for label, value in [("Group number", "11"),
                          ("Project title", "Phishing Email Triage for HSBC Hong Kong SOC Analysts"),
                          ("Company", "HSBC Hong Kong - https://www.hsbc.com.hk"),
                          ("Streamlit Cloud app URL", C.APP_URL), ("GitHub repository URL", C.GITHUB_URL),
@@ -146,7 +146,7 @@ def main():
 
     w.text("Experiment: selecting the best model(s)", "section", 22)
     w.text("Pipeline 1 - phishing vs legitimate email (to be fine-tuned)", "sub")
-    w.put(["Held-out dataset", "data/email_test.csv (zefang-liu/phishing-email-dataset)",
+    w.put(["Held-out dataset", f"data/email_test.csv ({C.EMAIL_DATASET[0]} + {C.MODERN_EMAIL_DATASET[0]})",
            "Samples", int(p1["test_samples"].iloc[0])])
     model_rows(w, p1)
     w.put(["Chosen model for fine-tuning", C.BASE_EMAIL_MODEL], span=True)

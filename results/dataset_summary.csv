@@ -1,10 +1,19 @@
 dataset,stage,rows,phishing,legitimate
-email,raw,18650,7328,11322
-email,after removing empty / conflicting,18098,6974,11124
-email,after removing duplicates,17097,6188,10909
-email,train,12598,4711,7887
-email,val,1400,523,877
-email,test,3099,954,2145
+email classic,raw,18650,7328,11322
+email classic,after removing empty / conflicting,18098,6974,11124
+email classic,after removing duplicates,17097,6188,10909
+email modern,raw,3746,2477,1269
+email modern,after removing empty / conflicting,3746,2477,1269
+email modern,after removing duplicates,3746,2477,1269
+email,train,15294,6493,8801
+email classic,train,12597,4710,7887
+email modern,train,2697,1783,914
+email,val,1700,722,978
+email classic,val,1401,524,877
+email modern,val,299,198,101
+email,test,3849,1450,2399
+email classic,test,3099,954,2145
+email modern,test,750,496,254
 url,raw,70882,35643,35239
 url,after removing empty / conflicting,69822,35111,34711
 url,after removing duplicates,69400,34847,34553
