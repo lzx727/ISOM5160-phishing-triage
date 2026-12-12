@@ -111,8 +111,9 @@ def main():
         f"{base['recall']:.3f}), and in the app {correct} of {len(live)} new emails are triaged correctly, with "
         f"{missed} missed phishing emails. The URL pipeline caught {len(rescued)} phishing emails that the email model "
         f"alone passed. (ii) Not yet achieved: {false_alarms} false alarms, both on legitimate links the URL model "
-        "scored as malicious (HSBC's own security page and a Zoom link); the email model misses some modern lures, and the "
-        "live tests are only 30 emails written by the team. (iii) HSBC's SOC could use the app as a first-pass "
+        "scored as malicious (HSBC's own security page and a Zoom link); the email model misses some modern lures, the "
+        "modern test emails are LLM-generated (so their score is optimistic), and the live tests are only 30 emails "
+        "written by the team. (iii) HSBC's SOC could use the app as a first-pass "
         "triage of staff-reported emails: High = quarantine and block, Medium = analyst review, Low = release; an "
         "allow-list of HSBC domains and retraining on SOC-labelled reports are the next steps.")
 

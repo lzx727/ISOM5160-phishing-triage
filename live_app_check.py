@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 import config as C
 
 RESULT_PATTERN = re.compile(r"Verdict: (PHISHING|LEGITIMATE) \((\d+)% confidence\)\. Risk level: (\w+)\.")
-SCREENSHOTS = {"P01": "app_high_risk.png", "L05": "app_low_risk.png"}
+SCREENSHOTS = {"P13": "app_high_risk.png", "L05": "app_low_risk.png"}
 TIMEOUT_MS = 180_000            # the first email also waits for the models to load
 
 

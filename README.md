@@ -41,7 +41,8 @@ python build_workbook.py
 Datasets and models are pinned to exact Hub commits, so the splits and scores are reproducible.
 The email data joins two sources, older spam-style mail (`classic`) and recent workplace-style mail (`modern`); see `config.py`.
 Fine-tuning is fixed to the CPU so a rerun gives the same weights; `python finetune.py --check-hub` compares the saved model with the Hub copy.
-Runtimes depend on the machine (ours: Apple M4 Pro, CPU inference).
+Runtimes depend on the machine: the result files come from one laptop's CPU; a re-run on an Apple M4 Pro gave identical scores, about 1.5× faster.
+`results/logs/` holds the console output of that run; `results/original_run/` (first version) and `results/run_classic_only_cpu/` (classic emails only, CPU) are earlier runs kept for comparison.
 
 ## Deploy (Streamlit Community Cloud)
 - Main file `app.py`, Python **3.12** (Advanced settings).
